@@ -398,7 +398,7 @@ Rps_Loader::is_object_starting_line(Rps_Id spacid, unsigned lineno, const std::s
   if (pobid)
     *pobid = oid;
   return true;
- bad:
+bad:
   if (!reason)
     reason="???";
   RPS_WARNOUT("bad object starting line in space " << spacid << " line#" << lineno
@@ -602,9 +602,9 @@ Rps_Loader::initialize_root_objects(void)
 #define RPS_INSTALL_ROOT_OB(Oid) do {           \
     if (!RPS_ROOT_OB(Oid))                      \
       RPS_ROOT_OB(Oid)                          \
-	= find_object_by_oid(Rps_Id(#Oid));	\
+  = find_object_by_oid(Rps_Id(#Oid)); \
     RPS_ASSERTPRINTF(RPS_ROOT_OB(Oid),          \
-		     "missing %s root", #Oid);	\
+         "missing %s root", #Oid);  \
   } while(0);
 #include "generated/rps-roots.hh"
 } // end Rps_Loader::initialize_root_objects
@@ -617,7 +617,7 @@ Rps_Loader::initialize_constant_objects(void)
 {
   std::lock_guard<std::recursive_mutex> gu(ld_mtx);
   RPS_ASSERT(ld_magic == ld_rps_magic_num);
-#define RPS_INSTALL_CONSTANT_OB(Oid)			\
+#define RPS_INSTALL_CONSTANT_OB(Oid)      \
   rpskob##Oid = fetch_one_constant_at(#Oid, __LINE__);
 #include "generated/rps-constants.hh"
 } // end of Rps_Loader::initialize_constant_objects
@@ -647,7 +647,7 @@ Rps_Loader::fetch_one_constant_at(const char*oidstr, int lin)
 ////////////////
 void
 Rps_Loader::parse_json_buffer_second_pass (Rps_Id spacid, unsigned lineno,
-					   Rps_Id objid, const std::string& objbuf, unsigned count)
+    Rps_Id objid, const std::string& objbuf, unsigned count)
 {
   std::lock_guard<std::recursive_mutex> gu(ld_mtx);
   RPS_ASSERT(ld_magic == ld_rps_magic_num);
@@ -753,9 +753,9 @@ Rps_Loader::parse_json_buffer_second_pass (Rps_Id spacid, unsigned lineno,
             }
         }
       else RPS_WARNOUT("parse_json_buffer_second_pass spacid=" << spacid
-		       << " lineno:" << lineno
-		       << " objid:" << objid
-		       << " bad attrjson:" << attrjson);
+                         << " lineno:" << lineno
+                         << " objid:" << objid
+                         << " bad attrjson:" << attrjson);
     }
   if (objjson.isMember("magicattr"))
     {
@@ -1127,14 +1127,14 @@ Rps_Value::Rps_Value(const Json::Value &jv, Rps_Loader*ld)
       if (str.size() == Rps_Id::nbchars && str[0] == '_' && isalnum(str[1])
           && std::all_of(str.begin()+1, str.end(),
                          [](char c)
-			 {
-			   return strchr(Rps_Id::b62digits, c) != nullptr;
-			 }))
-	{
-	  *this = Rps_ObjectValue(Rps_ObjectRef(jv, ld));
-	  RPS_ASSERT(*this);
-	  return;
-	}
+      {
+        return strchr(Rps_Id::b62digits, c) != nullptr;
+        }))
+      {
+        *this = Rps_ObjectValue(Rps_ObjectRef(jv, ld));
+        RPS_ASSERT(*this);
+        return;
+      }
       *this = Rps_StringValue(str);
       return;
     }
@@ -1307,8 +1307,8 @@ Rps_InstanceZone::make_incomplete_loaded(Rps_Loader*ld, Rps_ObjectRef classob, u
   RPS_ASSERT(classob);
   Rps_InstanceZone*res = nullptr;
   res = rps_allocate_with_wordgap<Rps_InstanceZone,unsigned,Rps_ObjectRef,Rps_InstanceTag>
-    ((siz*sizeof(Rps_Value))/sizeof(void*),
-     siz, classob, Rps_InstanceTag{});
+        ((siz*sizeof(Rps_Value))/sizeof(void*),
+         siz, classob, Rps_InstanceTag{});
   return res;
 } // end Rps_InstanceZone::make_incomplete_loaded
 
@@ -1690,7 +1690,7 @@ void Rps_Loader::load_install_roots(void)
       RPS_ASSERT(id##Oid && id##Oid.valid());           \
       RPS_ROOT_OB(Oid) = find_object_by_oid(id##Oid);   \
       if (!RPS_ROOT_OB(Oid))                            \
-	RPS_WARN("failed to install root " #Oid);	\
+  RPS_WARN("failed to install root " #Oid); \
       nbroots++;                                        \
     }
   };
@@ -1708,17 +1708,17 @@ void Rps_Loader::load_install_roots(void)
       const char *end##Oid##Name = nullptr;             \
       bool ok##Oid##Name = false;                       \
       auto id##Oid##Name = Rps_Id(#Oid,                 \
-				  &end##Oid##Name,	\
-				  &ok##Oid##Name);	\
+          &end##Oid##Name,  \
+          &ok##Oid##Name);  \
       RPS_ASSERT(end##Oid##Name                         \
-		 && *end##Oid##Name == (char)0);	\
+     && *end##Oid##Name == (char)0);  \
       RPS_ASSERT(id##Oid##Name                          \
-		 && id##Oid##Name.valid());		\
+     && id##Oid##Name.valid());   \
       RPS_SYMB_OB(Name) =                               \
-	find_object_by_oid(id##Oid##Name);		\
+  find_object_by_oid(id##Oid##Name);    \
       if (!RPS_SYMB_OB(Name))                           \
-	RPS_WARN("failed to install symbol "		\
-		 #Oid " named " #Name);			\
+  RPS_WARN("failed to install symbol "    \
+     #Oid " named " #Name);     \
       nbsymb++;                                         \
     };
     //
@@ -2034,7 +2034,7 @@ rpsldpy_symbol(Rps_ObjectZone*obz, Rps_Loader*ld, const Json::Value& jv, Rps_Id 
 
 void
 Rps_Loader::set_primitive_type_size_and_align(Rps_ObjectRef primtypob,
-					      unsigned sizeby, unsigned alignby)
+    unsigned sizeby, unsigned alignby)
 {
   std::lock_guard<std::recursive_mutex> gu(ld_mtx);
   RPS_ASSERT(ld_magic == Rps_Loader::ld_rps_magic_num);
@@ -2057,8 +2057,8 @@ rps_set_cppname_for_primitive_type(Rps_Loader*ld,
   RPS_ASSERT(kobarg);
   RPS_ASSERT(namarg != nullptr);
   kobarg->put_attr
-    (rpskob_0fx0GtCX90Z03VI9mo, //!cplusplus_name∈named_attribute)
-     Rps_StringValue(namarg));
+  (rpskob_0fx0GtCX90Z03VI9mo, //!cplusplus_name∈named_attribute)
+   Rps_StringValue(namarg));
 } // end rps_set_cppname_for_primitive_type
 
 void
@@ -2122,8 +2122,8 @@ rps_do_after_load_cfun_at(const char*fil,int lin,const char*funam,rps_do_after_l
 {
   RPS_ASSERT(cfun);
   RPS_FATALOUT("unimplemented rps_do_after_load_cfun_at fil=" << fil
-	       << " lin=" << lin << " funam=" << funam
-	       << " cfun@"<< (void*)cfun << " data@" << data);
-  #warning unimplemented rps_do_after_load_at
+               << " lin=" << lin << " funam=" << funam
+               << " cfun@"<< (void*)cfun << " data@" << data);
+#warning unimplemented rps_do_after_load_at
 } // end rps_do_after_cfun_load_at
 //// end of file load_rps.cc

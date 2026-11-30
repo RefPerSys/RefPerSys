@@ -556,12 +556,12 @@ rps_early_initialization(int argc, char** argv)
   if (uname (&rps_utsname))
     {
       fprintf(stderr, "%s: pid %d on %s failed to uname (%s:%d git %s):"
-                      " %s\n", rps_progname,
+              " %s\n", rps_progname,
               (int) getpid(), rps_hostname(), __FILE__, __LINE__,
               RPS_SHORTGITID,
               strerror(errno));
       syslog(LOG_ERR,  "%s: pid %d on %s failed to uname (%s:%d git %s):"
-                       " %s\n", rps_progname,
+             " %s\n", rps_progname,
              (int) getpid(), rps_hostname(), __FILE__, __LINE__,
              RPS_SHORTGITID,
              strerror(errno));

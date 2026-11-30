@@ -463,7 +463,7 @@ rps_glob_plain_file_path(const char*shellpatt, const char*dirpath)
                       << " err#" << err << "=" << errmsg
                       << std::endl
                       << RPS_FULL_BACKTRACE_HERE(1,
-          "rps_glob_plain_file_path"));
+                                                 "rps_glob_plain_file_path"));
           wordfree(&wx);
           return std::string();
         };

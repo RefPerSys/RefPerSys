@@ -1648,7 +1648,7 @@ Rps_TokenSource::get_token(Rps_CallFrame*callframe)
                     << " gives " << _f.res
                     << std::endl
                     << RPS_FULL_BACKTRACE(1,"Rps_TokenSource::get_token"
-      " namoid"));
+                                          " namoid"));
       return _f.res;
     } // end get__namoid__token
   //// literal single line strings are like in C++
@@ -2101,7 +2101,7 @@ Rps_TokenSource::lex_raw_literal_string(Rps_CallFrame*callframe)
   memset(endstr, 0, sizeof(endstr));
   snprintf(endstr, sizeof(endstr)-1, ")%s\"", delim);
   RPS_DEBUG_LOG(REPL, "Rps_TokenSource::lex_raw_literal_string start"
-                      " L" << startlineno
+                " L" << startlineno
                 << ",C" << startcolno
                 << "@" << toksrc_name
                 << " endstr " << endstr << " in " << *this);

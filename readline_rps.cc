@@ -164,10 +164,11 @@ Rps_ReadlineTokenSource::fill_current_line_buffer(void)
     free(toksrc_lincbuf);
   toksrc_lincbuf = nullptr;
 
-  if (rl == nullptr) {
-    toksrc_readline_eof = true;
-    return;
-  }
+  if (rl == nullptr)
+    {
+      toksrc_readline_eof = true;
+      return;
+    }
 
   toksrc_readline_eof = false;
   toksrc_lincbuf = strdup(rl);

@@ -4231,7 +4231,7 @@ public:
   template <typename Datatype_t>
   void
   reverse_iterate_data(const std::function<bool(const Rps_ObjectRef,
-      Datatype_t data)>& fun,
+                       Datatype_t data)>& fun,
                        Datatype_t data)
   {
     const unsigned len = cnt();
@@ -6560,8 +6560,8 @@ public:
   void start_process(Rps_CallFrame*callframe);
   static void gc_mark_active_processes(Rps_GarbageCollector&);
   static void do_on_active_process_queue(std::function<void(Rps_ObjectRef,
-      Rps_CallFrame*,
-      void*)> fun,
+                                         Rps_CallFrame*,
+                                         void*)> fun,
                                          Rps_CallFrame*callframe,
                                          void*client_data=nullptr);
   /*** TODO:

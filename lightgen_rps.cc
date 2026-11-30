@@ -215,7 +215,7 @@ Rps_PayloadLightningCodeGen::Rps_PayloadLightningCodeGen(Rps_ObjectZone*owner)
   lightg_jist = jit_new_state();
   RPSJITLIGHTPAYLOAD_LOCKGUARD();
   RPS_WARNOUT("probably obsolete Rps_PayloadLightningCodeGen for "
-	      << owner);
+              << owner);
 #warning probably obsolete Rps_PayloadLightningCodeGen
 } // end of Rps_PayloadLightningCodeGen::Rps_PayloadLightningCodeGen
 
@@ -223,7 +223,7 @@ Rps_PayloadLightningCodeGen::~Rps_PayloadLightningCodeGen()
 {
   RPSJITLIGHTPAYLOAD_LOCKGUARD();
   RPS_WARNOUT("probably obsolete ~Rps_PayloadLightningCodeGen for "
-	      << owner());
+              << owner());
 #warning probably obsolete Rps_PayloadLightningCodeGen
   for (auto itnod: lightg_nod2num_map)
     {

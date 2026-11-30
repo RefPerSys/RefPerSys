@@ -463,7 +463,7 @@ Rps_PayloadStringDict::make_string_dictionary_object
                   << std::endl
                   << "… "
                   << RPS_FULL_BACKTRACE(1,
-      "make_string_dictionary_object"));
+                                        "make_string_dictionary_object"));
       throw std::runtime_error("invalid class for make_string_dictionary_object");
     }
   _f.obstrdict = Rps_ObjectRef::make_object(&_, _f.obclass, _f.obspace);

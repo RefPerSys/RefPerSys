@@ -338,20 +338,20 @@ rps_run_loaded_application(int &argc, char **argv)
   else
     {
       RPS_DEBUG_LOG(LOWREP, "rps_run_loaded_application before"
-                            " running rps_small_quick_tests_after_load from "
+                    " running rps_small_quick_tests_after_load from "
                     << RPS_FULL_BACKTRACE(1, "rps_run_loaded_application/quick-tests")
                     << std::endl
                     << " with call frame:" << std::endl
                     << Rps_ShowCallFrame(&_));
       rps_small_quick_tests_after_load();
       RPS_DEBUG_LOG(LOWREP, "rps_run_loaded_application"
-                            " after running rps_small_quick_tests_after_load");
+                    " after running rps_small_quick_tests_after_load");
     };
   /// create the fifos if a prefix is given with
   if (!rps_get_fifo_prefix().empty())
     {
       RPS_DEBUG_LOG(REPL, "rps_run_loaded_application create fifo"
-                          " with prefix "
+                    " with prefix "
                     << rps_get_fifo_prefix());
       rps_do_create_fifos_from_prefix();
     }
@@ -398,7 +398,7 @@ rps_run_loaded_application(int &argc, char **argv)
                 = reinterpret_cast<rps_plugin_init_sig_t*>(dopluginad);
               (*pluginit)(&curplugin);
               RPS_INFORMOUT("rps_run_loaded_application initialized plugin#"
-			    << pluginix << " " << curplugname);
+                            << pluginix << " " << curplugname);
               curplugname.erase();
               pluginix ++;
             };
@@ -562,7 +562,7 @@ rps_fill_cplusplus_temporary_code(Rps_CallFrame*callerframe, Rps_ObjectRef tempo
            _f.tempob->oid().to_string().c_str());
   fprintf (tfil, "  RPS_ASSERT(plugin != nullptr);\n");
   fprintf (tfil, "  RPS_DEBUG_LOG(CMD, \"start plugin \"\n"
-                 "                      << plugin->plugin_name << \" from \" << std::endl\n");
+           "                      << plugin->plugin_name << \" from \" << std::endl\n");
   fprintf (tfil, "                << RPS_FULL_BACKTRACE(1, \"temporary C++ plugin\"));\n");
   fprintf (tfil, "#warning temporary incomplete %s\n", tempcppfilename);
   fprintf (tfil, //
@@ -691,12 +691,12 @@ rps_edit_run_cplusplus_code (Rps_CallFrame*callerframe)
                     << Rps_ShowCallFrame(&_)
                     << std::endl
                     << RPS_FULL_BACKTRACE(1,
-        "rps_edit_run_cplusplus_code *unchangedsize*"));
+                                          "rps_edit_run_cplusplus_code *unchangedsize*"));
       RPS_INFORMOUT("rps_edit_run_cplusplus_code should compile C++ code in " << tempcppfilename
                     << std::endl
                     << " - from "
                     << RPS_FULL_BACKTRACE(1,
-      "rps_edit_run_cplusplus_code")
+                                          "rps_edit_run_cplusplus_code")
                     << std::endl);
       std::string cwdpath;
       bool needchdir = false;
@@ -1013,7 +1013,7 @@ static void rps_close_debug_file(void)
       else
         fprintf(rps_debug_file, "\n\n*** end of RefPerSys debug ***\n");
       fprintf(rps_debug_file, "gitid %s version %d.%d,\n"
-                              " on host %s, md5sum %s, elapsed %.3f, process %.3f sec\n",
+              " on host %s, md5sum %s, elapsed %.3f, process %.3f sec\n",
               rps_gitid, rps_get_major_version(), rps_get_minor_version(),
               rps_hostname(),  rps_md5sum,
               rps_elapsed_real_time(), rps_process_cpu_time());
@@ -1458,7 +1458,7 @@ main (int argc, char** argv)
                 << "!-!-! starting RefPerSys !-!-!" << std::endl;
     };
   RPS_INFORMOUT(argv[0] << " process "
-		<<  rps_decimal_string((int)getpid()) << " on " << rps_hostname()
+                <<  rps_decimal_string((int)getpid()) << " on " << rps_hostname()
                 << " in " << Rps_Cjson_String(mycwd?mycwd:"./") <<std::endl
                 << "executable " << rps_progexe << " git " << rps_shortgitid
                 << " version " << rps_get_major_version()

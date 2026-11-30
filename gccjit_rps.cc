@@ -315,7 +315,7 @@ Rps_PayloadGccjit::locked_new_gccjit_array_type(struct gcc_jit_type* elemtype, i
 
 /// Opaque struct types are global but could have a location
 struct gcc_jit_struct*
-Rps_PayloadGccjit::raw_new_gccjit_opaque_struct(const std::string&strname,
+  Rps_PayloadGccjit::raw_new_gccjit_opaque_struct(const std::string&strname,
     struct gcc_jit_location*loc)
 {
   RPS_ASSERT(owner());
@@ -325,7 +325,7 @@ Rps_PayloadGccjit::raw_new_gccjit_opaque_struct(const std::string&strname,
 }// end Rps_PayloadGccjit::raw_new_gccjit_opaque_struct_type
 
 struct gcc_jit_struct*
-Rps_PayloadGccjit::locked_new_gccjit_opaque_struct(const std::string&strname, struct gcc_jit_location* loc)
+  Rps_PayloadGccjit::locked_new_gccjit_opaque_struct(const std::string&strname, struct gcc_jit_location* loc)
 {
   std::lock_guard<std::recursive_mutex> guown(*owner()->objmtxptr());
   return raw_new_gccjit_opaque_struct(strname,loc);
@@ -336,7 +336,7 @@ Rps_PayloadGccjit::locked_new_gccjit_opaque_struct(const std::string&strname, st
 /// Opaque struct types are global; they could be defined by a
 /// RefPerSys object, but could have a location
 struct gcc_jit_struct*
-Rps_PayloadGccjit::raw_new_gccjit_opaque_struct(const Rps_ObjectRef ob,
+  Rps_PayloadGccjit::raw_new_gccjit_opaque_struct(const Rps_ObjectRef ob,
     struct gcc_jit_location* loc)
 {
   RPS_ASSERT(owner());
@@ -349,7 +349,7 @@ Rps_PayloadGccjit::raw_new_gccjit_opaque_struct(const Rps_ObjectRef ob,
 } // end Rps_PayloadGccjit::raw_new_gccjit_opaque_struct
 
 struct gcc_jit_struct*
-Rps_PayloadGccjit::locked_new_gccjit_opaque_struct(const Rps_ObjectRef ob,
+  Rps_PayloadGccjit::locked_new_gccjit_opaque_struct(const Rps_ObjectRef ob,
     struct gcc_jit_location* loc)
 {
   std::lock_guard<std::recursive_mutex> guown(*owner()->objmtxptr());
@@ -789,13 +789,14 @@ rps_gccjit_try_simple_jit_in_tempdir(const char*tempdir)
   RPS_POSSIBLE_BREAKPOINT();
   gcc_jit_context_dump_to_file(memjitctxt, genfile,
                                1 /*update locations*/);
-    memjitresult = gcc_jit_context_compile(memjitctxt);
+  memjitresult = gcc_jit_context_compile(memjitctxt);
 
-  if (!memjitresult) {
-    const char *err = gcc_jit_context_get_first_error(memjitctxt);
-    RPS_FATALOUT("GCCJIT in-memory compilation failed: "
-                 << (err ? err : "unknown error"));
-  }
+  if (!memjitresult)
+    {
+      const char *err = gcc_jit_context_get_first_error(memjitctxt);
+      RPS_FATALOUT("GCCJIT in-memory compilation failed: "
+                   << (err ? err : "unknown error"));
+    }
 
   void* memjitresfunad =
     gcc_jit_result_get_code(memjitresult, memjitfuname);

@@ -682,25 +682,25 @@ rps_initialize_event_loop(void)
                 << RPS_FULL_BACKTRACE(1, "rps_initialize_event_loop*start"));
   rps_initialize_pipe_to_self_in_event_loop();
   RPS_DEBUG_LOG(REPL, "rps_initialize_event_loop did"
-                      " rps_initialize_pipe_to_self_in_event_loop");
+                " rps_initialize_pipe_to_self_in_event_loop");
   rps_initialize_signalfd_in_event_loop();
   RPS_DEBUG_LOG(REPL, "rps_initialize_event_loop did"
-                      " rps_initialize_signalfd_in_event_loop");
+                " rps_initialize_signalfd_in_event_loop");
   rps_initialize_timerfd_in_event_loop();
   RPS_DEBUG_LOG(REPL, "rps_initialize_event_loop did"
-                      " rps_initialize_timerfd_in_event_loop");
+                " rps_initialize_timerfd_in_event_loop");
   if (!rps_get_fifo_prefix().empty())
     {
       rps_initialize_jsonfifo_in_event_loop();
       RPS_DEBUG_LOG(REPL, "rps_initialize_event_loop did"
-                          " rps_initialize_jsonfifo_in_event_loop with prefix "
+                    " rps_initialize_jsonfifo_in_event_loop with prefix "
                     << Rps_QuotedC_String(rps_get_fifo_prefix()));
     };
   if (rps_poll_delay_millisec==0)
     {
       rps_poll_delay_millisec = RPS_EVENT_DEFAULT_POLL_DELAY_MILLISEC;
       RPS_DEBUG_LOG(REPL, "rps_initialize_event_loop sets "
-                          " rps_poll_delay_millisec to default "
+                    " rps_poll_delay_millisec to default "
                     << rps_poll_delay_millisec);
     };
   RPS_DEBUG_LOG(REPL, "rps_initialize_event_loop ended "
@@ -1840,9 +1840,9 @@ rps_exiting(void) //// called thru atexit
   rps_unique_exit_handler();
   RPS_POSSIBLE_BREAKPOINT();
   syslog(LOG_INFO, "RefPerSys process %d on host %s in %s\n"
-                   "… git %s version %d.%d exiting α (%d);\n"
-                   "… elapsed %.3f sec, CPU %.3f sec;\n"
-                   "%s%s%s%s",
+         "… git %s version %d.%d exiting α (%d);\n"
+         "… elapsed %.3f sec, CPU %.3f sec;\n"
+         "%s%s%s%s",
          (int)getpid(), rps_hostname(), mycwd, rps_shortgitid,
          rps_get_major_version(), rps_get_minor_version(),
          rps_exit_atomic_code.load(),
