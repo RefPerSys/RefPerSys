@@ -1051,17 +1051,17 @@ rps_extend_env(void)
   RPS_ASSERT(rps_is_main_thread());
   extended = true;
   static char pidenv[64];
-  snprintf(pidenv, sizeof(pidenv), "REFPERSYS_PID=%d", (int)getpid());
+  snprintf(pidenv, sizeof(pidenv)-1, "REFPERSYS_PID=%d", (int)getpid());
   putenv(pidenv);     // e.g. REFPERSYS_PID=2345
   static char shortgitenv[64];
-  snprintf(shortgitenv, sizeof(shortgitenv), "REFPERSYS_SHORTGITID=%s",
+  snprintf(shortgitenv, sizeof(shortgitenv)-1, "REFPERSYS_SHORTGITID=%s",
            rps_shortgitid);
   putenv(shortgitenv);  // e.g. REFPERSYS_SHORTGITID=49466057bf7d+
   static char gitenv[128];
-  snprintf(gitenv, sizeof(gitenv), "REFPERSYS_GITID=%s", rps_gitid);
+  snprintf(gitenv, sizeof(gitenv)-1, "REFPERSYS_GITID=%s", rps_gitid);
   putenv(gitenv);  // e.g. REFPERSYS_GITID=494...90+ with 40 hexdigit
   static char topdirenv[384];
-  snprintf(topdirenv, sizeof(topdirenv), "REFPERSYS_TOPDIR=%s",
+  snprintf(topdirenv, sizeof(topdirenv)-1, "REFPERSYS_TOPDIR=%s",
            rps_topdirectory);
   putenv(topdirenv); // e.g. REFPERSYS_TOPDIR=$HOME/work/RefPerSys/
   if (!rps_fifo_prefix.empty())
