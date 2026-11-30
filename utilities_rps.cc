@@ -756,9 +756,10 @@ rps_string_version_handwritten_source_files(void)
       RPS_UNIQUE_BREAKPOINT();
       RPS_DEBUG_LOG(PROGARG, "curbase=" << curbase << " curfilno=" << curfilno << " curfile=" << curfile);
       rps_out_version_one_source_file(outs, curfile, curfilno,
-                                      curbase, cursuffix, nbshownfiles, nl);
+                                      curbase, cursuffix,
+                                      nbshownfiles, nl);
       if (nl)
-        outs << " #" << curfilno;
+        outs << " ჻#" << curfilno; ///U+10FB GEORGIAN PARAGRAPH SEPARATOR
       else
         outs << " ";
     };        // end major loop of rps_show_version_handwritten_source_files
@@ -874,6 +875,13 @@ rps_out_version_one_source_file(std::ostream&outs, const char*curfile, int curfi
                    curfile, symgit, lastc)>0)
         outs << msgbuf << std::flush;
     };
+#warning issue #50 rps_out_version_one_source_file
+  if (nbshownfiles >= 2 && nbshownfiles <= 4)
+    {
+      RPS_UNIQUE_BREAKPOINT();
+      RPS_ASSERT(curfile);
+      RPS_ASSERT(nbshownfiles);
+    }
 } // end  rps_out_version_one_source_file
 
 
