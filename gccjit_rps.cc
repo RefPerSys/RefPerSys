@@ -501,6 +501,7 @@ Rps_PayloadGccjit::src_location_to_json(struct gcc_jit_location*loc) const
   Json::Value job(Json::objectValue);
   /// once GCC has accepted gcc-patches/2025-January/674439.html
   /// or gcc-patches/2026-May/716001.html
+#warning Rps_PayloadGccjit::src_location_to_json depends on GCC/libgccjit features
   //job["srcloc_file"] = loc->get_filename();
   //job["srcloc_line"] = loc->get_line();
   //job["srcloc_col"] = loc->get_column();
