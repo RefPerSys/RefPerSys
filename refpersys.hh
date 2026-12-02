@@ -177,7 +177,7 @@ struct rps_progarg_st
   rps_progarg_sig_t *prar_rout;
 };
 
-extern const int rps_prog_argcount(void);
+extern int rps_prog_argcount(void);
 extern const char*rps_prog_nth_arg(int n);
 
 extern "C" const int rps_maxpoll_fd; // can be dlsym-ed

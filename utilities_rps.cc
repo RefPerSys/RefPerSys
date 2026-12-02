@@ -858,6 +858,7 @@ rps_out_version_one_source_file(std::ostream&outs, const char*curfile, int curfi
         RPS_POSSIBLE_BREAKPOINT();
       }
   };
+  char lastc = 0;
   if (symgit && isalnum(symgit[0]))
     {
       char msgbuf[96];
@@ -869,7 +870,7 @@ rps_out_version_one_source_file(std::ostream&outs, const char*curfile, int curfi
         };
       nbshownfiles++;
       RPS_UNIQUE_BREAKPOINT();
-      char lastc = strchr(symgit, '+')?'+':'_';
+      lastc = strchr(symgit, '+')?'+':'_';
       if (snprintf(msgbuf, sizeof(msgbuf)-1,
                    "  #¤ %-20s git %.11s%c",
                    curfile, symgit, lastc)>0)
