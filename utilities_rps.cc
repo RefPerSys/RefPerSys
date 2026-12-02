@@ -917,9 +917,10 @@ rps_show_version(void)
             << " major version: " << RPS_MAJOR_VERSION_NUM << std::endl
             << " minor version: " << RPS_MINOR_VERSION_NUM << std::endl
             << " program name: " << rps_progname << std::endl
-            << " top directory: " << rps_topdirectory << std::endl
-            << " gitid: " << rps_gitid << std::endl
-            << " short-gitid: " << rps_shortgitid << std::endl
+            << " top directory: " << rps_topdirectory << std::endl;
+//            << " gitid: " << rps_gitid << std::endl
+  RPS_UNIQUE_BREAKPOINT();
+  std::cout << " short-gitid: " << rps_shortgitid << std::endl
             << " gitbranch: " << rps_gitbranch << std::endl
             << " last git tag: " << rps_lastgittag << std::endl
             << " last git commit: " << rps_lastgitcommit << std::endl
@@ -928,9 +929,11 @@ rps_show_version(void)
             << " GNU glibc: " << gnu_get_libc_version() << std::endl
             << " libopcodes for GNU lightning in: " << rps_libopcodes_dir << std::endl
             << " executable: " << exepath;
+  RPS_UNIQUE_BREAKPOINT();
   if (strcmp(exepath, realexepath))
     std::cout <<  " really " << realexepath;
   std::cout << std::endl;
+  fflush(nullptr);
   std::cout << " GCCJIT version:" << gcc_jit_version_major()
             << "." << gcc_jit_version_minor()
             << "." << gcc_jit_version_patchlevel() << std::endl;
@@ -978,8 +981,9 @@ rps_show_version(void)
     char cwdbuf[rps_path_byte_size+4];
     memset (cwdbuf, 0, sizeof(cwdbuf));
     if (getcwd(cwdbuf, rps_path_byte_size))
-      std::cout << std::endl << " in: " << cwdbuf;
+      std::cout << std::endl << " in: " << cwdbuf << std::flush;
   };
+  RPS_UNIQUE_BREAKPOINT();
   std::cout << std::endl << " C++ compiler: "
             << rps_cxx_compiler_version << std::endl
             << " free software license: GPLv3+,"
@@ -994,7 +998,10 @@ rps_show_version(void)
             << "and github.com/RefPerSys/RefPerSys commit "
             << rps_shortgitid << std::endl
             << versallstr << std::endl;
+  RPS_UNIQUE_BREAKPOINT();
 } // end rps_show_version
+
+
 
 /// In a format string passed to strftime, replace .__ with the
 /// centisecond fractional part of the time. See of course
