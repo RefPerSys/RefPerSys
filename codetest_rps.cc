@@ -61,5 +61,11 @@ rps_codetest_fun_from(const char*fil, int lin)
                 << RPS_FULL_BACKTRACE(1, "rps_codetest_fun_from"));
 } // end rps_codetest_fun_from
 
+extern "C" const char rps_codetest_srcloc[]
+__attribute__((cold));
+
+//// this works on Dec 04 2026
+const char rps_codetest_srcloc[] =  RPS_COMPILE_SRCLOC();
+
 
 /// end file RefPerSys/codetest_rps.cc
