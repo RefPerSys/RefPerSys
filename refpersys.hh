@@ -678,6 +678,13 @@ extern "C" void rps_fatal_stop_at (const char *, int) __attribute__((noreturn));
             ##__VA_ARGS__);                                     \
   rps_fatal_stop_at (Fil,Lin); } while(0)
 
+/* the preprocessor macro Rps_Compile_Srcloc() expands at compile time
+   to a string like "foo_rps.c:35" if located in foo_rps.cc at line
+   35 */
+#define RPS_COMPILE_SRCLOC_AT_BIS(Fil,Lin) Fil":"#Lin
+#define RPS_COMPILE_SRCLOC_AT(Fil,Lin) RPS_COMPILE_SRCLOC_AT_BIS(Fil,Lin)
+#define RPS_COMPILE_SRCLOC() RPS_COMPILE_SRCLOC_AT(__FILE__,__LINE__)
+
 #define RPS_FATAL_AT(Fil,Lin,Fmt,...) RPS_FATAL_AT_BIS(Fil,Lin,Fmt,##__VA_ARGS__)
 #define RPS_FATAL(Fmt,...) RPS_FATAL_AT(__FILE__,__LINE__,Fmt,##__VA_ARGS__)
 
