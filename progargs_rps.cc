@@ -535,12 +535,15 @@ rps_early_initialization(int argc, char** argv)
         exit(EXIT_FAILURE);
       }
   }
+  RPS_UNIQUE_BREAKPOINT();
   errno = 0;
   if (!inside_emacs)
     {
       rps_stdin_istty = isatty(STDIN_FILENO);
       rps_stderr_istty = isatty(STDERR_FILENO);
       rps_stdout_istty = isatty(STDOUT_FILENO);
+      std::cout << "outside emacs (progargs#" << __LINE__ << ")"
+                << std::flush;
     }
   else   ////// called inside emacs
     {
@@ -553,6 +556,7 @@ rps_early_initialization(int argc, char** argv)
                 << " disabling ANSI escapes from " << __FUNCTION__
                 << " git " << RPS_SHORTGITID << std::endl;
     };
+  fflush(nullptr);
   if (uname (&rps_utsname))
     {
       fprintf(stderr, "%s: pid %d on %s failed to uname (%s:%d git %s):"
