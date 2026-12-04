@@ -24,7 +24,7 @@
  *      (Abhishek Chakravarti, Nimesh Neema)
  *
  *      © Copyright (C) 2023 - 2026 The Reflective Persistent System Team
- *      team@refpersys.org & http://refpersys.org/
+ *      Basile Starynkevitch & team@refpersys.org & http://refpersys.org/
  *
  * License:
  *    This program is free software: you can redistribute it and/or modify
@@ -87,12 +87,12 @@ const char rps_lightgen_baseid[]= RPS_BASEID;
 /// that identifier is a pointer to the abstract jit_state_t ...
 ////////////////////////////////////////////////////////////////
 
-#warning lightgen_rps.cc should probably become obsolete at end of 2026
+#warning lightgen_rps.cc could probably become obsolete at end of 2026
 
 extern "C" void rpsldpy_lightning_code_generator(Rps_ObjectZone*obz,
     Rps_Loader*ld, const Json::Value& jv, Rps_Id spacid, unsigned lineno);
 
-/// temporary payload for GNU lightning code generation:
+/// payload for GNU lightning code generation:
 class Rps_PayloadLightningCodeGen : public Rps_Payload
 {
   friend void rpsldpy_lightning_code_generator(Rps_ObjectZone*obz, Rps_Loader*ld, const Json::Value& jv, Rps_Id spacid, unsigned lineno);
@@ -212,8 +212,8 @@ Rps_PayloadLightningCodeGen::Rps_PayloadLightningCodeGen(Rps_ObjectZone*owner)
   : Rps_Payload(Rps_Type::PaylLightCodeGen,owner), lightg_jist(nullptr),
     lightg_nod2num_map(), lightg_num2nod_map()
 {
-  lightg_jist = jit_new_state();
   RPSJITLIGHTPAYLOAD_LOCKGUARD();
+  lightg_jist = jit_new_state();
   RPS_WARNOUT("probably obsolete Rps_PayloadLightningCodeGen for "
               << owner);
 #warning probably obsolete Rps_PayloadLightningCodeGen
@@ -426,7 +426,7 @@ rps_generate_lightning_code(Rps_CallFrame*callerframe,
                         << " with parameters " << _f.genparamv
                         << " of module " << _f.obmodule);
         }
-      else
+      else //// _f.elemv is not a closure
         {
           Rps_TwoValues snres =
             _f.elemv.send4(&_,
