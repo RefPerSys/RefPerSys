@@ -656,7 +656,7 @@ refpersys: objects $(REFPERSYS_GENERATED_CPP_SOURCES) |  GNUmakefile _config-ref
 
 plugins: |GNUmakefile do-build-refpersys-plugin do-scan-refpersys-pkgconfig
 	@printf "\n\n making plugins desired basenames=%s\n" "$(REFPERSYS_DESIRED_PLUGIN_BASENAMES)"
-	+$(MAKE) $(patsubst %, plugins_dir/%.so, $(REFPERSYS_DESIRED_PLUGIN_BASENAMES))
+	+$(MAKE) $(patsubst %, obj/%.so, $(REFPERSYS_DESIRED_PLUGIN_BASENAMES))
 
 define RPS_GUILE_SCRIPT
 ;; Scheme function for GUILE
@@ -675,6 +675,9 @@ define RPS_GUILE_SCRIPT
 endef
 $(guile $(RPS_GUILE_SCRIPT))
 
+
+
+## usage make one-plugin REFPERSYS_PLUGIN_SOURCE=<pluginsource> REFPERSYS_PLUGIN_SHAREDOBJECT=<sharedobj>
 one-plugin: refpersys | GNUmakefile do-build-refpersys-plugin do-scan-refpersys-pkgconfig
 	$(guile rpsguilemk-compile-plugin $(REFPERSYS_PLUGIN_SOURCE) $(REFPERSYS_PLUGIN_SHARED_OBJECT))
 	$(REFPERSYS_CXX) $(REFPERSYS_PREPRO_FLAGS) -fPIC -shared $(REFPERSYS_CODEGEN_FLAGS) \
@@ -693,7 +696,7 @@ one-plugin: refpersys | GNUmakefile do-build-refpersys-plugin do-scan-refpersys-
 	    $(REFPERSYS_PLUGIN_SOURCE) -o $(REFPERSYS_PLUGIN_SHARED_OBJECT)
 
 ######################################## interactive plugins
-plugins_dir/rpsiplug_fox.so: plugins_dir/rpsiplug_fox.cc refpersys.hh |GNUmakefile refpersys
+obj/rpsiplug_fox.so: plugins_dir/rpsiplug_fox.cc refpersys.hh |GNUmakefile refpersys
 	@printf "\nRefPerSys-gnumake building interactive plugin %s from source %s in %s\n" "$@" "$<" "$$(/bin/pwd)"
 	$(REFPERSYS_CXX) -I. $(REFPERSYS_PREPRO_FLAGS) -fPIC -shared $(REFPERSYS_CODEGEN_FLAGS) \
              -I generated/ -I. \
@@ -714,7 +717,7 @@ plugins_dir/rpsiplug_fox.so: plugins_dir/rpsiplug_fox.cc refpersys.hh |GNUmakefi
 
 
 ######################################## plugins
-plugins_dir/rpsplug_createclass.so:  plugins_dir/rpsplug_createclass.cc  refpersys.hh  |GNUmakefile refpersys
+obj/rpsplug_createclass.so:  plugins_dir/rpsplug_createclass.cc  refpersys.hh  |GNUmakefile refpersys
 	@printf "\n\nRefPerSys-gnumake building special plugin %s from source %s in %s\n" "$@"  "$<"  "$$(/bin/pwd)"
 	$(REFPERSYS_CXX) $(REFPERSYS_PREPRO_FLAGS) -fPIC -shared $(REFPERSYS_CODEGEN_FLAGS) \
              -I generated/ -I .  $(shell pkg-config --cflags jsoncpp \
@@ -729,7 +732,7 @@ plugins_dir/rpsplug_createclass.so:  plugins_dir/rpsplug_createclass.cc  refpers
             -DRPS_OPERSYS=$(RPS_OPERSYS) -DRPS_HAS_OPERSYS_$(RPS_OPERSYS)  \
 	    $^ -o $@
 
-plugins_dir/rpsplug_cplusplustypes.so:  plugins_dir/rpsplug_cplusplustypes.cc  refpersys.hh  |GNUmakefile refpersys do-build-refpersys-plugin
+obj/rpsplug_cplusplustypes.so:  plugins_dir/rpsplug_cplusplustypes.cc  refpersys.hh  |GNUmakefile refpersys do-build-refpersys-plugin
 	@printf "\n\nRefPerSys-gnumake building special plugin %s from source %s in %s\n" "$@"  "$<"  "$$(/bin/pwd)"
 	$(REFPERSYS_CXX) $(REFPERSYS_PREPRO_FLAGS) -fPIC -shared $(REFPERSYS_CODEGEN_FLAGS) \
              -I generated/ -I .  $(shell pkg-config --cflags jsoncpp $(PACKAGES_REFPERSYS) $(PACKAGES_LIST))) \
@@ -743,7 +746,7 @@ plugins_dir/rpsplug_cplusplustypes.so:  plugins_dir/rpsplug_cplusplustypes.cc  r
              -U_Rps_LinkPkgX3 $$(pkg-config --cflags --libs jsoncpp  $(PACKAGES_REFPERSYS) $(PACKAGES_LIST)) \
 	    $^ -o $@
 
-plugins_dir/rpsplug_createnamedselector.so:  plugins_dir/rpsplug_createnamedselector.cc  refpersys.hh  |GNUmakefile refpersys do-build-refpersys-plugin
+obj/rpsplug_createnamedselector.so:  plugins_dir/rpsplug_createnamedselector.cc  refpersys.hh  |GNUmakefile refpersys do-build-refpersys-plugin
 	@printf "\n\nRefPerSys-gnumake building special plugin %s from source %s in %s\n" "$@"  "$<"  "$$(/bin/pwd)"
 	$(REFPERSYS_CXX) $(REFPERSYS_PREPRO_FLAGS) -fPIC -shared $(REFPERSYS_CODEGEN_FLAGS) \
              -I generated/ -I .  $(shell pkg-config --cflags jsoncpp) \
@@ -757,7 +760,7 @@ plugins_dir/rpsplug_createnamedselector.so:  plugins_dir/rpsplug_createnamedsele
              -U_Rps_LinkPkgX4 $$(pkg-config --cflags --libs  $(PACKAGES_REFPERSYS) $(PACKAGES_LIST)) \
 	    $^ -o $@
 
-plugins_dir/rpsplug_createnamedattribute.so:  plugins_dir/rpsplug_createnamedattribute.cc  refpersys.hh  |GNUmakefile refpersys do-build-refpersys-plugin
+obj/rpsplug_createnamedattribute.so:  plugins_dir/rpsplug_createnamedattribute.cc  refpersys.hh  |GNUmakefile refpersys do-build-refpersys-plugin
 	@printf "\n\nRefPerSys-gnumake building special plugin %s from source %s in %s\n" "$@"  "$<"  "$$(/bin/pwd)"
 	$(REFPERSYS_CXX) $(REFPERSYS_PREPRO_FLAGS) -fPIC -shared $(REFPERSYS_CODEGEN_FLAGS) \
              -I generated/ -I .  $(shell pkg-config --cflags jsoncpp) \
@@ -771,7 +774,7 @@ plugins_dir/rpsplug_createnamedattribute.so:  plugins_dir/rpsplug_createnamedatt
              -U_Rps_LinkPkgX5 $$(pkg-config --cflags --libs  $(PACKAGES_REFPERSYS) $(PACKAGES_LIST)) \
 	    $^ -o $@
 
-plugins_dir/rpsplug_createsymbol.so:  plugins_dir/rpsplug_createsymbol.cc  refpersys.hh  |GNUmakefile refpersys do-build-refpersys-plugin
+obj/rpsplug_createsymbol.so:  plugins_dir/rpsplug_createsymbol.cc  refpersys.hh  |GNUmakefile refpersys do-build-refpersys-plugin
 	@printf "\n\nRefPerSys-gnumake building special plugin %s from source %s in %s\n" "$@"  "$<"  "$$(/bin/pwd)"
 	$(REFPERSYS_CXX) $(REFPERSYS_PREPRO_FLAGS) -fPIC -shared $(REFPERSYS_CODEGEN_FLAGS) \
              -I generated/ -I .  $(shell pkg-config --cflags jsoncpp) \
@@ -786,7 +789,7 @@ plugins_dir/rpsplug_createsymbol.so:  plugins_dir/rpsplug_createsymbol.cc  refpe
 	    $^ -o $@
 
 
-plugins_dir/rpsplug_create_cplusplus_primitive_type.so: \
+obj/rpsplug_create_cplusplus_primitive_type.so: \
    plugins_dir/rpsplug_create_cplusplus_primitive_type.cc  refpersys.hh \
        |GNUmakefile refpersys do-build-refpersys-plugin
 	@printf "\n\nRefPerSys-gnumake building special plugin %s from source %s in %s\n" "$@"  "$<"  "$$(/bin/pwd)"
@@ -802,7 +805,7 @@ plugins_dir/rpsplug_create_cplusplus_primitive_type.so: \
              -U_Rps_LinkPkgX7 $$(pkg-config --cflags --libs  $(PACKAGES_REFPERSYS) $(PACKAGES_LIST)) \
 	    $^ -o $@
 
-#- plugins_dir/rpsplug_simpinterp.so:  plugins_dir/rpsplug_simpinterp.cc  _rpsplug_synsimpinterp_parser_.cc refpersys.hh  |GNUmakefile refpersys
+#- obj/rpsplug_simpinterp.so:  plugins_dir/rpsplug_simpinterp.cc  _rpsplug_synsimpinterp_parser_.cc refpersys.hh  |GNUmakefile refpersys
 #- 	@printf "\n\nRefPerSys-gnumake building special plugin %s from source %s in %s\n" "$@"  "$<"  "$$(/bin/pwd)"
 #- 	$(REFPERSYS_CXX) $(REFPERSYS_PREPRO_FLAGS) -fPIC -shared $(REFPERSYS_CODEGEN_FLAGS) \
 #-              -I generated/ -I .  $(shell pkg-config --cflags jsoncpp) \
@@ -817,7 +820,7 @@ plugins_dir/rpsplug_create_cplusplus_primitive_type.so: \
 #- 	    plugins_dir/rpsplug_simpinterp.cc  _rpsplug_synsimpinterp_parser_.cc -o $@
 
 
-plugins_dir/%.so: plugins_dir/%.cc refpersys.hh |GNUmakefile do-build-refpersys-plugin
+obj/%.so: plugins_dir/%.cc refpersys.hh |GNUmakefile do-build-refpersys-plugin
 	@printf "\n\nRefPerSys-gnumake building plugin %s from source %s in %s\n" "$@"  "$<"  "$$(/bin/pwd)"
 	@printf "RPS_MAKE is %s and MAKE is %s for refpersys plugin at=%s PATH=%s\n" \ "$(RPS_MAKE)" "$(MAKE)" "$@"  "$$PATH"
 #	env PATH=$$PATH $(shell $(RPS_MAKE) -s print-plugin-settings) /usr/bin/printenv
