@@ -162,5 +162,8 @@ RefPerSys object.
 
 ##### structure type representations
 
-The class *`cplusplus_struct_type`* (so `_9gIDAF8THkB03DhD9w`) represents
-structure (and generated C++ class) types
+The class *`cplusplus_struct_type`* (so `_9gIDAF8THkB03DhD9w`)
+represents structure (and generated C++ class) types. Their components
+are objects reifying fields.
+
+We probably don't want bit fields.
