@@ -108,7 +108,7 @@ obtained from mutable objects of superclass `_8kK8HUqCBlj02e7YGQ` =
 Subclasses of *`code_class`* (i.e. `_8kK8HUqCBlj02e7YGQ`...) are used
 to represent RefPerSys *objects* for types, fields, functions, blocks,
 assignable lvalues, parameters, primitive operators (e.g. floating
-point addition or integer multiplication).
+point addition or integer multiplication), enumerators.
 
 Subclasses of *`code_instance`* (i.e. `_7VRJKpau2Nn04oeUER`) are used
 to represent RefPerSys *instances* for statements (added to blocks),
@@ -153,9 +153,14 @@ We need to update our `rps_set_native_data_in_loader` function in
 
 
 ##### enumerated type representations
-The class *`cplusplus_enum_type`* (so `_8J6vNYtP5E800eCr5q`) represents
-enumeration types.
 
-##### structure type representations The class
-*`cplusplus_struct_type`* (so `_9gIDAF8THkB03DhD9w`) represents
+The class *`cplusplus_enum_type`* (so `_8J6vNYtP5E800eCr5q`)
+represents enumeration types. Components of such objects are
+individual enumerators and each enumerator is reified as a distinct
+RefPerSys object.
+
+
+##### structure type representations
+
+The class *`cplusplus_struct_type`* (so `_9gIDAF8THkB03DhD9w`) represents
 structure (and generated C++ class) types
