@@ -129,8 +129,8 @@ rps_do_plugin(const Rps_Plugin* plugin)
   if (isrooted)
     {
       rps_add_root_object(_f.obnewclass);
-      RPS_INFORMOUT("rpsplug_createclass added new root class " <<
-                    RPS_OBJECT_DISPLAY(_f.obnewclass)
+      RPS_IMPORTANTOUT("rpsplug_createclass added new root class "
+                    << RPS_OBJECT_DISPLAY(_f.obnewclass)
                     << " of hash " << _f.obnewclass->obhash()
                     << " named " << plugarg << " of super class "
                     << _f.obsuperclass << " and symbol " << _f.obsymbol);
@@ -138,15 +138,16 @@ rps_do_plugin(const Rps_Plugin* plugin)
   else if (isconstant)
     {
       rps_add_constant_object(&_, _f.obnewclass);
-      RPS_INFORMOUT("rpsplug_createclass added new constant class " <<
-                    RPS_OBJECT_DISPLAY(_f.obnewclass)
+      RPS_IMPORTANTOUT("rpsplug_createclass added new constant class "
+                     << RPS_OBJECT_DISPLAY(_f.obnewclass)
                     << " of hash " << _f.obnewclass->obhash()
                     << " named " << plugarg << " of super class "
                     << _f.obsuperclass << " and symbol " << _f.obsymbol);
     }
   else
     {
-      RPS_INFORMOUT("rpsplug_createclass added new class " << _f.obnewclass
+      RPS_IMPORTANTOUT("rpsplug_createclass added new class "
+                    << RPS_OBJECT_DISPLAY(_f.obnewclass)
                     << " of hash " << _f.obnewclass->obhash()
                     << " named " << plugarg
                     << " of super class " << _f.obsuperclass
