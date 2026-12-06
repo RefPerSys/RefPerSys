@@ -1,4 +1,4 @@
-// see http://refpersys.org/
+// see http://refpersys.org/ -*- C++ -*-
 // passed to commits after dd0c90db2992da (of Dec 28, 2022) of RefPerSys
 // with improvement after  9d1db4092 (of July 13, 2023)
 // GPLv3+ licensed
@@ -160,6 +160,7 @@ rps_do_plugin(const Rps_Plugin* plugin)
 /****************
  **                           for Emacs...
   Local Variables: ;;
+  mode: "C++" ;;
   compile-command: "cd $REFPERSYS_TOPDIR && \
     ./do-build-refpersys-plugin -v        \
       -i plugins_dir/rpsplug_createclass.cc \
