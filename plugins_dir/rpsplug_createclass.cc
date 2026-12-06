@@ -6,15 +6,13 @@
 // This plugin creates a new RefPerSys class
 
 /** it might be compiled with
-    make one-plugin \
-       REFPERSYS_PLUGIN_SOURCE=plugins_dir/rpsplug_createclass.cc \
-       REFPERSYS_PLUGIN_SHARED_OBJECT=/tmp/rpsplug_createclass.so
+    make obj/rpsplug_createclass.so
        **/
 
 
 /*****
   Once compiled, use it for example as:
-  ./refpersys --plugin-after-load=/tmp/rpsplug_createclass.so \
+  ./refpersys --plugin-after-load=obj/rpsplug_createclass.so \
               --plugin-arg=rpsplug_createclass:new_class_name \
               --extra=super=superclass \
               --extra=comment='some comment' \
