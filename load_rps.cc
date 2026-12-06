@@ -1801,11 +1801,17 @@ void rps_load_from (const std::string& dirpath)
                 << " with RefPerSys shortgit " << rps_shortgitid << std::endl
                 << " lastgitcommit " << rps_lastgitcommit << std::endl
                 << " md5sum " << rps_md5sum << std::endl
-                << " loaded " << nbloaded << " objects in " << realtbuf << " elapsed, " << cputbuf << " cpu seconds" << std::endl
+                << " loaded " << rps_decimal_string(nbloaded)
+                << " objects in " << realtbuf << " elapsed, " << cputbuf << " cpu seconds" << std::endl
                 << " so " << realmicrobuf << " elapsed µs/ob, " << cpumicrobuf << " cpu µs/ob, in "
-                << Rps_QuasiZone::cumulative_allocated_wordcount() << " memory words."<< std::endl
+                << rps_decimal_string(Rps_QuasiZone::cumulative_allocated_wordcount())
+                << " memory words."<< std::endl
                 << "============================================================================="
                 << std::endl << std::endl);
+  RPS_IMPORTANTOUT("loaded from directory " << dirpath << " md5sum " //
+                   << rps_md5sum << " heap with "
+                   << rps_decimal_string(nbloaded)
+                   << " objects" << std::endl);
 } // end of rps_load_from
 
 
