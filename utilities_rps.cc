@@ -2365,6 +2365,50 @@ rps_strchr(const char*s, int c)
   return nullptr;
 } // end rps_strchr
 
+
+
+
+/// used thru RPS_IMPORTANTOUT macro in refpersys.hh
+void
+rps_important_output_at(const char*fil, int lin, const char*fun,
+                        const std::string&str)
+{
+  static std::recursive_mutex important_mtx;
+  static FILE*important_file;
+  static char important_path[512];
+  std::lock_guard<std::recursive_mutex> gu(important_mtx);
+  RPS_ASSERT(fil!=nullptr);
+  RPS_ASSERT(lin>0);
+  RPS_ASSERT(fun!=nullptr);
+  if (!important_file) {
+    snprintf(important_path, sizeof(important_path)-1,
+             "%s/tmp/rps_important.out",
+             rps_homedir());
+    important_file = fopen(important_path, "a");
+    if (!important_file)
+      RPS_FATALOUT("failed to open important file "
+                   << important_path
+                   << " from " << fil
+                   << ":" << lin << ":" << fun);
+    setlinebuf(important_file);
+    lockf(fileno(important_file), F_LOCK, 0);
+    fprintf(important_file,
+            "<%06ld> important RefPerSys git %s host %s file %s pid %ld\n",
+            (long)(getpid()),
+            rps_shortgitid, rps_hostname(),
+            important_path);
+    fflush(important_file);
+  }
+  else
+    lockf(fileno(important_file), F_LOCK, 0);
+  fprintf(important_file,
+          "<%06ld> %s:%d:%s %s\n",
+          (long)(getpid()), fil, lin, fun, str.c_str());
+  fflush(important_file);
+  fsync(fileno(important_file));
+  lockf(fileno(important_file), F_UNLCK, 0);
+} // end rps_important_output_at
+
 /************************/
 #pragma message "may need to define output of more vectors (of objects, values, ...) and indented output"
 //// end of file utilities_rps.cc

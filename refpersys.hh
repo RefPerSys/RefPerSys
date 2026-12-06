@@ -1054,19 +1054,19 @@ while (0)
     if (rps_syslog_enabled) {                                   \
       syslog(LOG_INFO, "RefPerSys INFORM %s:%s: %s " Fmt "\n",  \
              Fil, dlin##Lin.c_str(), __PRETTY_FUNCTION__,       \
-             ##__VA_ARGS__);          \
-    } else if (ontty##Lin) {          \
-      fprintf(stdout, "\n\n" RPS_RAWTERM_BOLD     \
-            "*** RefPerSys INFORM:" RPS_RAWTERM_NORMAL    \
-        " " RPS_RAWTERM_ITALICS " %s:%s: %s"    \
-        RPS_RAWTERM_NORMAL,       \
-        (Fil), (dlin##Lin.c_str()), __FUNCTION__);  \
-    } else /*no tty*/ {           \
-      fprintf(stdout, "\n\n*** RefPerSys INFORM: %s:%s: %s",  \
-        (Fil), (dlin##Lin.c_str()), __FUNCTION__);  \
-    };                \
-    fprintf(stdout, Fmt, ##__VA_ARGS__);      \
-    fflush(stdout);             \
+             ##__VA_ARGS__);                                    \
+    } else if (ontty##Lin) {                                    \
+      fprintf(stdout, "\n\n" RPS_RAWTERM_BOLD                   \
+            "*** RefPerSys INFORM:" RPS_RAWTERM_NORMAL          \
+        " " RPS_RAWTERM_ITALICS " %s:%s: %s"                    \
+        RPS_RAWTERM_NORMAL,                                     \
+        (Fil), (dlin##Lin.c_str()), __FUNCTION__);              \
+    } else /*no tty*/ {                                         \
+      fprintf(stdout, "\n\n*** RefPerSys INFORM: %s:%s: %s",    \
+        (Fil), (dlin##Lin.c_str()), __FUNCTION__);              \
+    };                                                          \
+    fprintf(stdout, Fmt, ##__VA_ARGS__);                        \
+    fflush(stdout);                                             \
 } while(0)
 
 #define RPS_INFORM_AT(Fil,Lin,Fmt,...) RPS_INFORM_AT_BIS(Fil,Lin,Fmt,##__VA_ARGS__)
@@ -1105,6 +1105,38 @@ while (0)
 // typical usage would be RPS_INFORMOUT("annoying x=" << x)
 #define RPS_INFORMOUT(...) \
   RPS_INFORMOUT_AT(__FILE__,__LINE__,##__VA_ARGS__)
+
+/// in utilities_rps.cc
+extern "C" void rps_important_output_at(const char*fil, int lin, const char*fun, const std::string&str);
+
+#define RPS_IMPORTANTOUT_AT_BIS(Fil,Lin,...) do {               \
+  /*🅸 = U+1F178 NEGATIVE SQUARED LATIN CAPITAL LETTER I */      \
+    std::ostringstream outs_##Lin;                              \
+    const std::string dlin##Lin = rps_decimal_string(Lin);      \
+    if (rps_syslog_enabled) {                                   \
+      outs_##Lin << __VA_ARGS__  << std::flush;                 \
+      syslog(LOG_NOTICE, "%s:%s:%s 🅸 %s\n",                     \
+             (Fil), dlin##Lin.c_str(), __PRETTY_FUNCTION__,     \
+       outs_##Lin.str().c_str());                               \
+    } else {                                                    \
+    outs_##Lin                                                  \
+      << "** RefPerSys IMPORTANT!🅸 "                            \
+      << ' ' << __VA_ARGS__  << std::flush;                     \
+    fputs(outs_##Lin.str().c_str(), stdout);                    \
+    fputc('\n', stdout);                                        \
+    };                                                          \
+    rps_important_output_at((Fil),(Lin),__PRETTY_FUNCTION__,    \
+                            outs_##Lin.str());                  \
+    fflush(nullptr);                                            \
+} while(0)
+
+#define RPS_IMPORTANTOUT_AT(Fil,Lin,...) \
+  RPS_IMPORTANTOUT_AT_BIS(Fil,Lin,##__VA_ARGS__)
+
+// typical usage would be RPS_IMPORTANTOUT("annoying x=" << x)
+#define RPS_IMPORTANTOUT(...) \
+  RPS_IMPOURTANTOUT_AT(__FILE__,__LINE__,##__VA_ARGS__)
+
 
 
 /// this macro RPS_NOPRINT and the following one RPS_NOPRINTOUT are
