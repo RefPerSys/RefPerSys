@@ -422,6 +422,7 @@ steps
 * `sudo apt install uncrustify bcpp astyle`
 * `sudo apt install libunistring-dev`
 * `sudo apt install libjsoncpp-dev`
+* `sudo apt install libcurlpp-dev libcurl4-openssl-dev locate`
 * `sudo apt-get install libssl-dev`
 * `sudo apt install bisonc++ bisonc++-doc`
 * `sudo apt install ccache g++ make build-essential remake gdb automake`
