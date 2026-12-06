@@ -1135,7 +1135,7 @@ extern "C" void rps_important_output_at(const char*fil, int lin, const char*fun,
 
 // typical usage would be RPS_IMPORTANTOUT("annoying x=" << x)
 #define RPS_IMPORTANTOUT(...) \
-  RPS_IMPOURTANTOUT_AT(__FILE__,__LINE__,##__VA_ARGS__)
+  RPS_IMPORTANTOUT_AT(__FILE__,__LINE__,##__VA_ARGS__)
 
 
 
