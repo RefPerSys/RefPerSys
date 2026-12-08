@@ -61,6 +61,9 @@ it has been moved here under `tools/q6refpersys.cc`).  The `truc-gpl`
 experimental (but GPL licensed) code, mostly used to test ideas and
 exercises some programming skills.
 
+Our [fltruk](https://github.com/bstarynk/fltruk) software is related
+and could be (or made) relevant.
+
 That could be extended to communicate (using a JSONRPC-like protocol)
 with the RefPerSys engine. That `q6refpersys` has now (march 2026) its
 source code under `tools/`. It is a Qt6 based software communicating
