@@ -151,7 +151,9 @@ perhaps confusingly named. Objects of that class includes:
 We need to update our `rps_set_native_data_in_loader` function in
 `load_rps.cc` when adding such a new predefined type above.
 
-see issue#52 and issue#53 (2026 Dec 10).
+see issue#52 "fail to create cplusplus_enumerator_type class" and
+issue#53 "make redump change mtime of every C++ type representation
+object" (2026 December 10).
 
 ##### enumerated type representations
 
@@ -160,7 +162,8 @@ represents enumeration types. Components of such objects are
 individual enumerators and each enumerator is reified as a distinct
 RefPerSys object.
 
-see issue#52 (2026 Dec 16)
+see issue#52 "fail to create cplusplus_enumerator_type class" (2026
+December 10)
 
 ##### structure type representations
 
