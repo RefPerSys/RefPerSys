@@ -71,6 +71,7 @@ with the `refpersys` program.
 
 [github.com/bstarynk/boehm-rps](https://github.com/bstarynk/boehm-rps) contains code using the Boehm garbage collector (in C, hopefully to generate C code also later in 2026 or 2027)
 
+See also related `git@github.com:RefPerSys/gccjit-refpersys.git`
 
 Perhaps some indian investors prefer cnsidering [github.com/bstarynk/yarefpersys](https://github.com/bstarynk/yarefpersys).
 that YaRefPerSys can be considered as an exercise ...
